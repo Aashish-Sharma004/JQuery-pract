@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>jQuery UI Slider Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ 
+  <script src="jquery-ui-1.14.1.custom/external/jquery/jquery.js"></script>
+
+
+  <script src="jquery-ui-1.14.1.custom/jquery-ui.min.js"></script>
+
+ 
+  <link rel="stylesheet" href="jquery-ui-1.14.1.custom/jquery-ui.min.css">
+  <link rel="stylesheet" href="jquery-ui-1.14.1.custom/jquery-ui.theme.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 50px;
+    }
+
+    #slider {
+      width: 300px;
+      margin-bottom: 20px;
+    }
+
+    #value {
+      font-size: 18px;
+      color: #007bff;
+    }
+  </style>
+</head>
+
+
+<div id="draggable" style="width:100px;height:100px;background:blue;">Drag me</div>
+<div id="droppable" style="width:150px;height:150px;background:lightgray;margin-top:20px;">Drop here</div>
+
+
+<body>
+
+  <h2>jQuery UI Slider Example</h2>
+  <div id="slider"></div>
+  <p>Value: <span id="value">50</span></p>
+
+  <script>
+    $(function () {
+      $("#slider").slider({
+        value: 50,
+        min: 0,
+        max: 100,
+        slide: function (event, ui) {
+          $("#value").text(ui.value);
+        }
+      });
+    });
+
+
+
+  $(function() {
+    $("#draggable").draggable();
+    $("#droppable").droppable({
+      drop: function(event, ui) {
+        $(this).html("Dropped!");
+        $(this).css("background", "#a2fca2");
+      }
+    });
+  });
+
+
+
+
+
+
+  </script>
+
+</body>
+</html>
